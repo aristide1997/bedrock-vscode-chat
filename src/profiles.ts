@@ -75,6 +75,15 @@ export function getModelProfile(modelId: string): ModelProfile {
 					supportsTemperature: true,
 				};
 			}
+
+			if (modelId.includes('ergo')) {
+				return {
+					supportsToolChoice: true,
+					toolResultFormat: 'text',
+					supportsTemperature: false,
+				};
+			}
+			
 			return defaultProfile;
 
 		case 'cohere':
